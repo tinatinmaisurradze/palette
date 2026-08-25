@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chromatique — Premium Palette Studio</title>
+
+  <!-- Modern Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;200;300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Feather Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/feather-icons@4.29.0/dist/feather.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+
+  <!-- External Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@1.6.1/dist/cropper.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/cropperjs@1.6.1/dist/cropper.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/color-thief/2.3.2/color-thief.umd.js"></script>
+
+  <style>
+    :root {
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --primary-light: #818cf8;
+      --secondary: #ec4899;
+      --accent: #f59e0b;
+      --bg-dark: #0f172a;
+      --bg-darker: #0a0e27;
+      --bg-card: #1e293b;
+      --bg-card-light: #334155;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-light: rgba(255, 255, 255, 0.15);
+      --glass-bg: rgba(30, 41, 59, 0.5);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.45);
+      --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-xl: 32px;
+      --transition: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background: linear-gradient(135deg, var(--bg-darker) 0%, var(--bg-dark) 100%);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* Animated Background Gradient Orbs */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -40%;
+      right: -20%;
+      width: 800px;
+      height: 800px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: float 20s ease-in-out infinite;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      bottom: -30%;
+      left: -10%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(236, 72, 153, 0.1) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: float 25s ease-in-out infinite reverse;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) translateX(0px); }
+      50% { transform: translateY(30px) translateX(20px); }
+    }
+
+    /* Layout */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      padding: 60px 0 40px;
+      text-align: center;
+      animation: slideInDown 0.8s var(--transition);
+    }
+
+    header .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: rgba(99, 102, 241, 0.1);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 50px;
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s var(--transition);
+    }
+
+    header .logo:hover {
+      background: rgba(99, 102, 241, 0.15);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    header h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #f1f5f9 0%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto;
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    /* Main Layout */
+    .main-content {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 32px;
+      margin: 60px 0;
+      animation: slideInUp 0.8s var(--transition) 0.1s backwards;
+    }
+
+    @media (max-width: 1024px) {
+      .main-content {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+    }
+
+    /* Preview Stage */
+    .preview-stage {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: 48px 32px;
+      backdrop-filter: blur(20px);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 600px;
+      transition: all 0.4s var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .preview-stage::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, transparent 100%);
+      opacity: 0;
+      transition: opacity 0.4s var(--transition);
+    }
+
+    .preview-stage:hover::before {
+      opacity: 1;
+    }
+
+    .preview-stage:hover {
+      border-color: var(--border-light);
+      box-shadow: 0 25px 60px rgba(99, 102, 241, 0.2), var(--shadow-lg);
+    }
+
+    canvas {
+      max-width: 100%;
+      height: auto;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      animation: scaleIn 0.6s var(--transition) 0.2s backwards;
+    }
+
+    .placeholder-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      text-align: center;
+    }
+
+    .placeholder-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(236, 72, 153, 0.2));
+      border: 1.5px solid var(--border-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      animation: pulse 2.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .placeholder-state h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .placeholder-state p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Control Console */
+    .control-console {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      animation: slideInRight 0.8s var(--transition) 0.2s backwards;
+    }
+
+    .console-panel {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      backdrop-filter: blur(20px);
+      box-shadow: var(--shadow-md);
+      transition: all 0.3s var(--transition);
+    }
+
+    .console-panel:hover {
+      border-color: var(--border-light);
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* Dropzone */
+    .dropzone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 32px 24px;
+      border: 2px dashed var(--border-light);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, transparent 100%);
+      cursor: pointer;
+      transition: all 0.3s var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dropzone::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(236, 72, 153, 0.1));
+      opacity: 0;
+      transition: opacity 0.3s var(--transition);
+    }
+
+    .dropzone:hover {
+      border-color: var(--primary);
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, transparent 100%);
+      box-shadow: 0 12px 32px rgba(99, 102, 241, 0.15);
+    }
+
+    .dropzone:active {
+      transform: scale(0.98);
+    }
+
+    .dropzone-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .dropzone-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      margin: 0 auto;
+      transition: transform 0.3s var(--transition);
+    }
+
+    .dropzone:hover .dropzone-icon {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    .dropzone span {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .dropzone small {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    /* Section Headers */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 0.9rem;
+    }
+
+    .section-header h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-primary);
+    }
+
+    /* Segmented Control */
+    .segmented-control {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.5);
+      padding: 6px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    .segment-btn {
+      padding: 10px 12px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s var(--transition);
+      position: relative;
+    }
+
+    .segment-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      opacity: 0;
+      border-radius: 8px;
+      transition: opacity 0.3s var(--transition);
+      z-index: -1;
+    }
+
+    .segment-btn:hover {
+      color: var(--text-primary);
+      transform: translateY(-2px);
+    }
+
+    .segment-btn.active {
+      color: white;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+    }
+
+    /* Slider */
+    .slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .slider-row:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .slider-header label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .metric-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(236, 72, 153, 0.2));
+      color: var(--primary-light);
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border-light);
+      animation: slideInRight 0.4s var(--transition);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 3px;
+      background: linear-gradient(90deg, var(--bg-card-light) 0%, var(--border) 100%);
+      outline: none;
+      transition: all 0.2s var(--transition);
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+      transition: all 0.3s var(--transition);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.6);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.3s var(--transition);
+    }
+
+    input[type="range"]:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Toggle Switch */
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      background: rgba(15, 23, 42, 0.3);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    .toggle-row span {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 28px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider-round {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: var(--bg-card-light);
+      transition: all 0.4s var(--transition);
+      border-radius: 28px;
+      border: 1.5px solid var(--border);
+    }
+
+    .slider-round:before {
+      position: absolute;
+      content: '';
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: all 0.4s var(--transition);
+      border-radius: 50%;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    input:checked + .slider-round {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      border-color: transparent;
+    }
+
+    input:checked + .slider-round:before {
+      transform: translateX(20px);
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 14px 24px;
+      border: none;
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+      pointer-events: none;
+    }
+
+    .btn:active::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: white;
+      box-shadow: 0 10px 28px rgba(99, 102, 241, 0.3);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(99, 102, 241, 0.5);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+      border: 1.5px solid var(--border-light);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: rgba(99, 102, 241, 0.15);
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Status Ticker */
+    .status-ticker {
+      display: none;
+      font-size: 0.8rem;
+      color: var(--primary-light);
+      text-align: center;
+      padding: 8px 12px;
+      background: rgba(99, 102, 241, 0.1);
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      animation: slideInDown 0.4s var(--transition);
+    }
+
+    .status-ticker::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: var(--primary-light);
+      border-radius: 50%;
+      margin-right: 6px;
+      animation: blink 1.2s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+      animation: fadeIn 0.3s var(--transition);
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-window {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      width: 100%;
+      max-width: 700px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      box-shadow: var(--shadow-xl);
+      backdrop-filter: blur(20px);
+      animation: scaleIn 0.4s var(--transition);
+    }
+
+    .modal-window h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .crop-viewport {
+      width: 100%;
+      height: 420px;
+      background: rgba(15, 23, 42, 0.5);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .crop-viewport img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .modal-btn-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 80px;
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      animation: slideInUp 0.8s var(--transition) 0.4s backwards;
+    }
+
+    footer a {
+      color: var(--primary-light);
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s var(--transition);
+      position: relative;
+    }
+
+    footer a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+      transition: width 0.3s var(--transition);
+    }
+
+    footer a:hover::after {
+      width: 100%;
+    }
+
+    footer a:hover {
+      color: var(--primary);
+    }
+
+    /* Animations */
+    @keyframes slideInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes scaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header {
+        padding: 40px 0 30px;
+      }
+
+      header h1 {
+        font-size: 2rem;
+      }
+
+      .main-content {
+        gap: 16px;
+      }
+
+      .preview-stage {
+        min-height: 400px;
+        padding: 24px;
+      }
+
+      .control-console {
+        gap: 16px;
+      }
+
+      .console-panel {
+        padding: 20px;
+      }
+
+      footer {
+        margin-top: 60px;
+        padding: 30px 0;
+      }
+    }
+
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg-dark);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--primary) 0%, var(--secondary) 100%);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, var(--primary-light) 0%, var(--secondary) 100%);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 6v6l4 2"></path>
+        </svg>
+        Tinussyy Design
+      </div>
+      <h1>Chromatique</h1>
+      <p>Transform images into stunning editorial color palettes with intelligent extraction and customizable composition.</p>
+    </header>
+
+    <div class="main-content">
+      <!-- Preview Stage -->
+      <div class="preview-stage">
+        <div id="placeholder" class="placeholder-state">
+          <div class="placeholder-icon">✨</div>
+          <h3>Ready to Create</h3>
+          <p>Upload an image to extract and compose an editorial color palette</p>
+        </div>
+        <canvas id="paletteCanvas" style="display: none;"></canvas>
+      </div>
+
+      <!-- Control Console -->
+      <div class="control-console">
+        <!-- Upload Section -->
+        <div class="console-panel">
+          <label class="dropzone" for="imageInput">
+            <div class="dropzone-content">
+              <div class="dropzone-icon">📸</div>
+              <span>Upload Image</span>
+              <small>PNG, JPG, WebP, HEIC</small>
+            </div>
+          </label>
+          <input type="file" id="imageInput" accept="image/*,.heic,.heif" />
+          <div id="statusTicker" class="status-ticker">Converting image...</div>
+        </div>
+
+        <!-- Crop & Transform -->
+        <div class="console-panel">
+          <div class="section-header">
+            <div class="section-header-icon">✂️</div>
+            <h3>Transform</h3>
+          </div>
+          <button id="cropToggleBtn" class="btn btn-secondary" style="width: 100%;" disabled>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 9c-1 0-1 1-1 1v10c0 1 1 1 1 1h10c1 0 1-1 1-1"></path>
+              <path d="M10 5h8m0 0v8m0-8l-9 9"></path>
+            </svg>
+            Frame Image
+          </button>
+        </div>
+
+        <!-- Styling Options -->
+        <div class="console-panel">
+          <div class="section-header">
+            <div class="section-header-icon">🎨</div>
+            <h3>Style</h3>
+          </div>
+          <div class="slider-row">
+            <label style="font-size: 0.85rem; color: var(--text-secondary);">Swatch Shape</label>
+            <div class="segmented-control">
+              <button class="segment-btn active" data-style="capsule">Capsules</button>
+              <button class="segment-btn" data-style="circles">Circles</button>
+              <button class="segment-btn" data-style="cards">Cards</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Advanced Controls -->
+        <div class="console-panel">
+          <div class="section-header">
+            <div class="section-header-icon">⚙️</div>
+            <h3>Parameters</h3>
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-header">
+              <label for="colorCountSlider">Color Count</label>
+              <span class="metric-badge" id="colorCountVal">5 shades</span>
+            </div>
+            <input type="range" id="colorCountSlider" min="3" max="8" value="5" disabled />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-header">
+              <label for="baseHeightSlider">Palette Height</label>
+              <span class="metric-badge" id="baseHeightVal">220 px</span>
+            </div>
+            <input type="range" id="baseHeightSlider" min="140" max="380" value="220" disabled />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-header">
+              <label for="swatchScaleSlider">Scale</label>
+              <span class="metric-badge" id="swatchScaleVal">1.0x</span>
+            </div>
+            <input type="range" id="swatchScaleSlider" min="70" max="130" value="100" disabled />
+          </div>
+
+          <div class="toggle-row">
+            <span>HEX Codes</span>
+            <label class="switch">
+              <input type="checkbox" id="hexCodeToggle" checked disabled />
+              <span class="slider-round"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Export -->
+        <button id="exportArtboardBtn" class="btn btn-primary" style="width: 100%; padding: 16px;" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Export Palette
+        </button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      Created by <a href="https://instagram.com/tinussyydesign" target="_blank" rel="noopener noreferrer">Tinussyydesign</a>
+    </footer>
+  </div>
+
+  <!-- Crop Modal -->
+  <div id="cropModal" class="modal-backdrop">
+    <div class="modal-window">
+      <h3>Frame Your Image</h3>
+      <div class="crop-viewport">
+        <img id="cropperTarget" src="" alt="Crop Source" />
+      </div>
+      <div class="modal-btn-row">
+        <button id="dismissCropBtn" class="btn btn-secondary">Cancel</button>
+        <button id="confirmCropBtn" class="btn btn-primary">Apply Crop</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    feather.replace();
+
+    const imageInput = document.getElementById('imageInput');
+    const canvas = document.getElementById('paletteCanvas');
+    const ctx = canvas.getContext('2d');
+    const placeholder = document.getElementById('placeholder');
+    const exportArtboardBtn = document.getElementById('exportArtboardBtn');
+    const statusTicker = document.getElementById('statusTicker');
+    const cropToggleBtn = document.getElementById('cropToggleBtn');
+
+    const cropModal = document.getElementById('cropModal');
+    const cropperTarget = document.getElementById('cropperTarget');
+    const confirmCropBtn = document.getElementById('confirmCropBtn');
+    const dismissCropBtn = document.getElementById('dismissCropBtn');
+
+    const colorCountSlider = document.getElementById('colorCountSlider');
+    const baseHeightSlider = document.getElementById('baseHeightSlider');
+    const swatchScaleSlider = document.getElementById('swatchScaleSlider');
+    const hexCodeToggle = document.getElementById('hexCodeToggle');
+    const segmentButtons = document.querySelectorAll('.segment-btn');
+
+    const interactiveControls = [
+      colorCountSlider, baseHeightSlider, swatchScaleSlider,
+      hexCodeToggle, exportArtboardBtn, cropToggleBtn
+    ];
+
+    let originalDataUri = null;
+    let loadedImage = null;
+    let cropperInstance = null;
+    let extractedPalette = [];
+    let currentSwatchStyle = 'capsule';
+
+    const colorThief = new ColorThief();
+
+    function rgbToHex(r, g, b) {
+      return '#' + [r, g, b].map(x => {
+        const hex = x.toString(16);
+        return hex.length === 1 ? '0' + hex : hex;
+      }).join('').toUpperCase();
+    }
+
+    function getContrastingColor(r, g, b) {
+      const luminance = 0.299 * r + 0.587 * g + 0.114 * b;
+      return luminance > 160 ? '#2A2825' : '#FFFFFF';
+    }
+
+    imageInput.addEventListener('change', async (e) => {
+      let file = e.target.files[0];
+      if (!file) return;
+
+      const fileName = file.name.toLowerCase();
+      if (fileName.endsWith('.heic') || fileName.endsWith('.heif') || file.type.includes('heic') || file.type.includes('heif')) {
+        statusTicker.style.display = 'block';
+        try {
+          const conversion = await heic2any({
+            blob: file,
+            toType: 'image/jpeg',
+            quality: 0.95
+          });
+          file = Array.isArray(conversion) ? conversion[0] : conversion;
+        } catch (err) {
+          console.error("HEIC decoding:", err);
+        }
+        statusTicker.style.display = 'none';
+      }
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        originalDataUri = event.target.result;
+        const img = new Image();
+        img.onload = () => {
+          loadedImage = img;
+          interactiveControls.forEach(el => el.removeAttribute('disabled'));
+          placeholder.style.display = 'none';
+          canvas.style.display = 'block';
+          derivePaletteAndRender();
+        };
+        img.src = originalDataUri;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    segmentButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        segmentButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentSwatchStyle = btn.getAttribute('data-style');
+        renderArtwork();
+      });
+    });
+
+    [colorCountSlider, baseHeightSlider, swatchScaleSlider].forEach(slider => {
+      slider.addEventListener('input', () => {
+        document.getElementById('colorCountVal').textContent = `${colorCountSlider.value} shades`;
+        document.getElementById('baseHeightVal').textContent = `${baseHeightSlider.value} px`;
+        document.getElementById('swatchScaleVal').textContent = `${(swatchScaleSlider.value / 100).toFixed(1)}x`;
+        if (slider === colorCountSlider) {
+          derivePaletteAndRender();
+        } else {
+          renderArtwork();
+        }
+      });
+    });
+
+    hexCodeToggle.addEventListener('change', renderArtwork);
+
+    cropToggleBtn.addEventListener('click', () => {
+      if (!originalDataUri) return;
+      cropperTarget.src = loadedImage ? loadedImage.src : originalDataUri;
+      cropModal.classList.add('active');
+
+      if (cropperInstance) cropperInstance.destroy();
+      cropperInstance = new Cropper(cropperTarget, {
+        viewMode: 1,
+        dragMode: 'crop',
+        autoCropArea: 0.9,
+        restore: false,
+        guides: true,
+        center: true,
+        highlight: false,
+        cropBoxMovable: true,
+        cropBoxResizable: true,
+        toggleDragModeOnDblclick: false,
+        zoomable: false,
+        rotatable: false,
+        scalable: false
+      });
+    });
+
+    dismissCropBtn.addEventListener('click', () => {
+      cropModal.classList.remove('active');
+      if (cropperInstance) cropperInstance.destroy();
+    });
+
+    confirmCropBtn.addEventListener('click', () => {
+      if (!cropperInstance) return;
+      const croppedCanvas = cropperInstance.getCroppedCanvas();
+      const croppedImage = new Image();
+      croppedImage.onload = () => {
+        loadedImage = croppedImage;
+        cropModal.classList.remove('active');
+        cropperInstance.destroy();
+        derivePaletteAndRender();
+      };
+      croppedImage.src = croppedCanvas.toDataURL('image/png');
+    });
+
+    function derivePaletteAndRender() {
+      if (!loadedImage) return;
+      const count = parseInt(colorCountSlider.value, 10);
+      try {
+        const palette = colorThief.getPalette(loadedImage, Math.max(count + 2, 6));
+        extractedPalette = palette.slice(0, count);
+      } catch (err) {
+        extractedPalette = [
+          [99, 102, 241], [236, 72, 153], [245, 158, 11], [34, 197, 94], [59, 130, 246]
+        ].slice(0, count);
+      }
+      renderArtwork();
+    }
+
+    function drawRoundedRect(ctx, x, y, width, height, radius) {
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + width - radius, y);
+      ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+      ctx.lineTo(x + width, y + height - radius);
+      ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+      ctx.lineTo(x + radius, y + height);
+      ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+    }
+
+    function renderArtwork() {
+      if (!loadedImage || extractedPalette.length === 0) return;
+
+      const imgWidth = loadedImage.width;
+      const imgHeight = loadedImage.height;
+      const baseHeight = parseInt(baseHeightSlider.value, 10);
+      const scaleMultiplier = parseInt(swatchScaleSlider.value, 10) / 100;
+      const showHex = hexCodeToggle.checked;
+
+      canvas.width = imgWidth;
+      canvas.height = imgHeight + baseHeight;
+
+      ctx.fillStyle = '#0F172A';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.drawImage(loadedImage, 0, 0);
+
+      const paletteCount = extractedPalette.length;
+      const areaWidth = imgWidth * 0.88;
+      const areaHeight = baseHeight * 0.72;
+      const startX = (imgWidth - areaWidth) / 2;
+      const startY = imgHeight + (baseHeight - areaHeight) / 2;
+
+      if (currentSwatchStyle === 'cards') {
+        ctx.save();
+        ctx.shadowColor = 'rgba(99, 102, 241, 0.3)';
+        ctx.shadowBlur = 32;
+        ctx.shadowOffsetY = 8;
+        ctx.fillStyle = '#1E293B';
+        drawRoundedRect(ctx, startX, startY, areaWidth, areaHeight, 20);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      const itemGap = (areaWidth * 0.035);
+      const totalGaps = (paletteCount - 1) * itemGap;
+      const swatchWidth = ((areaWidth - (currentSwatchStyle === 'cards' ? 32 : 0)) - totalGaps) / paletteCount;
+      const swatchHeight = (areaHeight - (currentSwatchStyle === 'cards' ? 32 : 0)) * scaleMultiplier;
+
+      extractedPalette.forEach((rgb, index) => {
+        const hex = rgbToHex(rgb[0], rgb[1], rgb[2]);
+        const innerOffsetX = currentSwatchStyle === 'cards' ? 16 : 0;
+        const innerOffsetY = currentSwatchStyle === 'cards' ? 16 : 0;
+        const x = startX + innerOffsetX + index * (swatchWidth + itemGap);
+        const y = startY + innerOffsetY + ((areaHeight - (currentSwatchStyle === 'cards' ? 32 : 0)) - swatchHeight) / 2;
+
+        ctx.save();
+
+        if (currentSwatchStyle === 'capsule') {
+          ctx.shadowColor = 'rgba(0, 0, 0, 0.4)';
+          ctx.shadowBlur = 20;
+          ctx.shadowOffsetY = 8;
+          ctx.fillStyle = hex;
+          drawRoundedRect(ctx, x, y, swatchWidth, swatchHeight, Math.min(swatchWidth, swatchHeight) / 2);
+          ctx.fill();
+
+          if (showHex) {
+            ctx.shadowColor = 'transparent';
+            ctx.fillStyle = getContrastingColor(rgb[0], rgb[1], rgb[2]);
+            ctx.font = `700 ${Math.max(11, Math.floor(swatchWidth * 0.17))}px 'JetBrains Mono', monospace`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(hex, x + swatchWidth / 2, y + swatchHeight / 2);
+          }
+        }
+        else if (currentSwatchStyle === 'circles') {
+          const radius = Math.min(swatchWidth, swatchHeight * (showHex ? 0.65 : 0.85)) / 2;
+          const centerX = x + swatchWidth / 2;
+          const centerY = y + radius + 4;
+
+          ctx.shadowColor = 'rgba(0, 0, 0, 0.4)';
+          ctx.shadowBlur = 18;
+          ctx.shadowOffsetY = 6;
+          ctx.beginPath();
+          ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI);
+          ctx.fillStyle = hex;
+          ctx.fill();
+
+          if (showHex) {
+            ctx.shadowColor = 'transparent';
+            ctx.fillStyle = '#CBD5E1';
+            ctx.font = `600 ${Math.max(11, Math.floor(swatchWidth * 0.17))}px 'JetBrains Mono', monospace`;
+            ctx.textAlign = 'center';
+            ctx.fillText(hex, centerX, centerY + radius + 22);
+          }
+        }
+        else if (currentSwatchStyle === 'cards') {
+          const chipRadius = 10;
+          ctx.fillStyle = hex;
+          drawRoundedRect(ctx, x, y, swatchWidth, swatchHeight * 0.7, chipRadius);
+          ctx.fill();
+
+          if (showHex) {
+            ctx.fillStyle = '#E2E8F0';
+            ctx.font = `700 ${Math.max(11, Math.floor(swatchWidth * 0.16))}px 'JetBrains Mono', monospace`;
+            ctx.textAlign = 'center';
+            ctx.fillText(hex, x + swatchWidth / 2, y + swatchHeight * 0.7 + 24);
+          }
+        }
+
+        ctx.restore();
+      });
+    }
+
+    exportArtboardBtn.addEventListener('click', () => {
+      const downloadLink = document.createElement('a');
+      downloadLink.download = `chromatique-${Date.now()}.png`;
+      downloadLink.href = canvas.toDataURL('image/png', 1.0);
+      downloadLink.click();
+    });
+  </script>
+</body>
+</html>
