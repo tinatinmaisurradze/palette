@@ -34,7 +34,10 @@ A modern, interactive web application for extracting and composing editorial col
 
 ## 🚀 Usage
 
-1. Open `chromatique-studio.html` in a modern web browser
+**Live Demo:** https://tinatinmaisurradze.github.io/palette/
+
+Or locally:
+1. Open `index.html` in a modern web browser
 2. Upload an image (drag & drop or click)
 3. Optionally crop the image using the Frame Image button
 4. Customize palette settings:
